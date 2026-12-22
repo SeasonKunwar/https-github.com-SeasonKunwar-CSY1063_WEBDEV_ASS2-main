@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Snack Man - a maze collection game built with HTML, CSS and JavaScript.">
+  <title>Snack Man!</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="images/icon.png" type="image/x-icon">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header><h1>Snack Man!</h1><p class="subtitle">Collect every snack. Avoid the enemies.</p></header>
+
+  <section class="startDiv" id="startScreen" aria-label="Start game">
+    <button class="start" id="startButton" type="button">
+      <img src="images/icon.png" alt="Snack Man icon"><span>Start Game</span>
+    </button>
+    <p>Use arrow keys or the direction buttons to move.</p>
+  </section>
+
+  <aside class="leaderboard" aria-live="polite">
+    <h2>Leaderboard</h2>
+    <ol id="leaderboardList"><li>No scores yet</li></ol>
+  </aside>
+
+  <main id="maze" aria-label="Snack Man maze" aria-live="off"></main>
+
+  <aside class="statusPanel">
+    <section class="lives"><h2>Lives</h2><ul id="livesList" aria-label="3 lives"></ul></section>
+    <section class="score"><h2>Score</h2><p id="scoreValue">0</p></section>
+    <section class="level"><h2>Level</h2><p id="levelValue">1</p></section>
+    <p class="message" id="gameMessage" role="status">Press Start Game to play.</p>
+  </aside>
+
+  <nav class="controls" aria-label="Touch controls">
+    <button id="lbttn" type="button" aria-label="Move left">◀</button>
+    <button id="ubttn" type="button" aria-label="Move up">▲</button>
+    <button id="rbttn" type="button" aria-label="Move right">▶</button>
+    <button id="dbttn" type="button" aria-label="Move down">▼</button>
+  </nav>
+</body>
+</html>

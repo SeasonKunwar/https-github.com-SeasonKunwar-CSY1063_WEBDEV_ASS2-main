@@ -81,7 +81,7 @@ function createLevel(levelNumber) {
     }
   }
   // Preserve the supplied level layout while increasing enemy count each level.
-  const enemyCount = Math.min(levelNumber, 8);
+  const enemyCount = Math.min(levelNumber, candidates.length);
   for (let i = 0; i < enemyCount && candidates.length; i++) {
     const index = Math.floor(Math.random() * candidates.length);
     const position = candidates.splice(index, 1)[0];
@@ -237,7 +237,12 @@ function movePlayer() {
   player = { x: nextX, y: nextY };
   collectPoint(nextX, nextY);
   if (gameOver) return;
-  if (enemies.some(enemy => enemy.x === player.x && enemy.y === player.y)) handleCollision();
+  if (enemies.some(enemy => enemy.x === player.x && enemy.y === player.y)) {
+    handleCollision();
+  }
+
+  if (gameOver) return;
+
   renderMaze();
 }
 function handleCollision() {
@@ -264,7 +269,12 @@ function moveEnemies() {
     enemy.direction = direction;
     enemy.x += direction.x; enemy.y += direction.y;
   });
-  if (enemies.some(enemy => enemy.x === player.x && enemy.y === player.y)) handleCollision();
+  if (enemies.some(enemy => enemy.x === player.x && enemy.y === player.y)) {
+    handleCollision();
+  }
+
+  if (gameOver) return;
+
   renderMaze();
 }
 
@@ -286,6 +296,8 @@ controls.forEach(([id, direction]) => {
   button.addEventListener('pointerdown', event => { event.preventDefault(); setDirection(direction); });
   ['pointerup','pointerleave','pointercancel'].forEach(type => button.addEventListener(type, () => clearDirection(direction)));
 });
+maze = cloneBaseMaze();
+
 updateLeaderboard();
 renderStatus();
 renderMaze();
